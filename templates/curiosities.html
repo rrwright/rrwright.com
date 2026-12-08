@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Curiosities — {{ config.title }}{% endblock %}
+
+{% block content %}
+{#- Every .html file in content/curiosities/ is listed automatically: the title comes from its <title>,
+    the description from its <meta name="description" content="..."> and the image from <name>.preview.jpg
+    (made by scripts/curiosity_previews.py), each shown if present. -#}
+{% set desc_tag = '<meta name="description" content="' %}
+{% set docs = [{"path": a, "html": load_data(path=a, format="plain")} for a in section.assets if a is ending_with(pat=".html")] %}
+{% set curiosities = [{
+    "path": d.path,
+    "preview": d.path | replace(from=".html", to=".preview.jpg"),
+    "title": (d.html | split(pat="<title>"))[1] | split(pat="</title>") | first | trim,
+    "description": ((d.html | split(pat=desc_tag))[1] | split(pat='"') | first) if (d.html | split(pat=desc_tag) | length) > 1 else ""
+} for d in docs] | sort(attribute="title") %}
+<section class="post-list">
+    <h1>Curiosities</h1>
+    {% if section.content %}
+    <div class="section-intro post-content">
+        {{ section.content | safe }}
+    </div>
+    {% endif %}
+    {% for item in curiosities %}
+    <article class="post-preview curiosity">
+        <a href="{{ get_url(path=item.path) }}" class="post-link">
+            <div class="curiosity-preview">
+                {% if item.preview in section.assets %}
+                <img src="{{ get_url(path=item.preview) }}" alt="" loading="lazy">
+                {% endif %}
+            </div>
+            <div>
+                <h3>{{ item.title | safe }}</h3>
+                {% if item.description %}
+                <p class="post-summary">{{ item.description | safe }}</p>
+                {% endif %}
+            </div>
+        </a>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

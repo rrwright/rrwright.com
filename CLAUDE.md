@@ -21,8 +21,8 @@ zola check
 
 ## Technology Stack
 
-- **Zola** - Static site generator (install via `brew install zola`)
-- **Tera** - Template engine
+- **Zola 0.23.6** - Static site generator (install via `brew install zola`); CI pins the same version in `.github/workflows/deploy.yml`
+- **Tera 2** - Template engine (Zola 0.23+). No macros or `slice` filter; use components and `[start:end]` slicing
 - **SCSS** - Stylesheets (auto-compiled via `compile_sass = true`)
 - **Elasticlunr.js** - Client-side search (index generated at build time)
 
@@ -38,9 +38,13 @@ zola check
 ## Configuration
 
 Main config is `config.toml`. Key settings:
-- Syntax highlighting uses `base16-ocean-dark` theme
+- Syntax highlighting uses `github-light` / `github-dark` themes (`[markdown.highlighting]`)
 - Sass compilation is enabled
 - Atom feed generation is enabled (`atom.xml`)
+
+## Curiosities
+
+Standalone HTML pages live in `content/curiosities/` and are listed automatically by `templates/curiosities.html`, which reads each page's `<title>`, its `<meta name="description" content="...">` and a `<name>.preview.jpg` beside it. `scripts/curiosity_previews.py` captures missing previews with Playwright and the installed Chrome. The pre-commit hook in `.githooks/` runs it for any page being committed without a preview and adds the image to the commit; enable it once per clone with `git config core.hooksPath .githooks`. Old root URLs of the pages redirect via stubs in `static/`.
 
 ## Deployment
 

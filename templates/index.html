@@ -9,7 +9,7 @@
 <section class="recent-posts">
     <h2>Recent Notes</h2>
     {% set notes = get_section(path="notes/_index.md") %}
-    {% for post in notes.pages | slice(end=5) %}
+    {% for post in notes.pages[:5] %}
     <article class="post-preview">
         <a href="{{ post.permalink }}" class="post-link">
             <time datetime="{{ post.date }}">{{ post.date | date(format="%B %e, %Y") }}</time>

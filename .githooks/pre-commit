@@ -1,0 +1,30 @@
+#!/bin/bash
+# For each page in content/curiosities/ that this commit adds or changes, make sure its preview image
+# exists (generating any missing ones with scripts/curiosity_previews.py) and is part of the commit.
+# Enable once per clone with: git config core.hooksPath .githooks
+
+pages=()
+while IFS= read -r -d '' page; do
+    pages+=("$page")
+done < <(git diff --cached --name-only -z --diff-filter=AMRC -- 'content/curiosities/*.html')
+[ ${#pages[@]} -eq 0 ] && exit 0
+
+for page in "${pages[@]}"; do
+    if [ ! -f "${page%.html}.preview.jpg" ]; then
+        if ! python3 scripts/curiosity_previews.py; then
+            echo "pre-commit: could not generate curiosity previews (see above)." >&2
+            echo "pre-commit: fix that, or commit with --no-verify to skip previews." >&2
+            exit 1
+        fi
+        break
+    fi
+done
+
+# add previews that are not yet tracked; a tracked preview's unstaged edits are left alone
+for page in "${pages[@]}"; do
+    preview="${page%.html}.preview.jpg"
+    if ! git ls-files --error-unmatch -- "$preview" >/dev/null 2>&1; then
+        git add -- "$preview"
+        echo "pre-commit: added $preview"
+    fi
+done
