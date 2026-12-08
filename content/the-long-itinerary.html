@@ -81,9 +81,9 @@
   .region{font-family:var(--display);font-style:italic;font-size:21px;color:var(--sepia)}
   .head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px dashed rgba(90,60,25,.45)}
   .dates{font-size:17px;margin-top:6px}
-  .stamps{display:flex;flex-direction:column;align-items:flex-end;gap:9px;margin-top:24px;flex:none}
-  .stamp{font-family:var(--display);font-size:18.5px;letter-spacing:.05em;line-height:1;color:var(--route);border:2.5px solid var(--route-soft);
-    padding:7px 12px 6px;border-radius:3px;transform:rotate(-3deg);opacity:.9;white-space:nowrap}
+  .stamps{display:flex;flex-direction:column;align-items:flex-end;gap:9px;margin-top:8px;flex:0 1 auto;max-width:48%}
+  .stamp{font-family:var(--display);font-size:18.5px;letter-spacing:.05em;line-height:1.15;color:var(--route);border:2.5px solid var(--route-soft);
+    padding:7px 12px 6px;border-radius:3px;transform:rotate(-3deg);opacity:.9;text-align:center}
   .stamp.survive{color:var(--survive);border-color:var(--survive-soft);transform:rotate(2deg)}
   .tagline{font-family:var(--display);font-size:23px;line-height:1.35;margin:0 0 14px;color:#3a2716}
   .sheet h3{font-family:var(--display);font-weight:400;font-size:18.5px;color:var(--sepia);margin:16px 0 5px}
@@ -107,30 +107,31 @@
   .controls button svg{width:22px;height:22px;display:block}
   .controls button:hover{background:rgba(60,38,15,.08)}
   .controls button:focus-visible{outline:2px solid var(--route);outline-offset:2px}
-  .scale{display:flex;flex-direction:column;border:1.5px solid rgba(60,38,15,.7);border-radius:4px;overflow:hidden;position:absolute;right:0;top:26px;opacity:.9}
-  .scale button{font-family:var(--display);font-size:15.5px;background:transparent;color:var(--ink);border:0;padding:7px 12px;cursor:pointer;line-height:1;text-align:left}
-  .scale button+button{border-top:1.5px solid rgba(60,38,15,.7)}
-  .scale button[aria-pressed="true"]{background:rgba(60,38,15,.12)}
-  .scale button:focus-visible{outline:2px solid var(--route);outline-offset:-2px}
+  #scale-toggle{position:absolute;left:0;top:44px;height:20px;display:flex;align-items:center;gap:4px;font-family:var(--display);font-size:14px;line-height:1;
+    color:var(--sepia);background:transparent;border:1.2px solid rgba(60,38,15,.45);border-radius:10px;padding:0 7px 0 5px;cursor:pointer;white-space:nowrap}
+  #scale-toggle svg{width:11px;height:11px;flex:none}
+  #scale-toggle:hover{color:var(--ink);border-color:rgba(60,38,15,.8);background:rgba(60,38,15,.06)}
+  #scale-toggle:focus-visible{outline:2px solid var(--route);outline-offset:2px}
 
-  #ribbon{position:relative;height:130px}
-  #ribbon .area{position:absolute;left:112px;right:118px;top:0;bottom:0}
+  /* ribbon rows, top to bottom: label lane 0-21, flourish bars 23-36, rail 48, axis labels 54-70, survive bars 72-85 */
+  #ribbon{position:relative;height:88px}
+  #ribbon .area{position:absolute;left:78px;right:4px;top:0;bottom:0}
   #ribbon .key{position:absolute;left:0;font-size:18.5px;font-weight:700;font-family:var(--display);line-height:1;letter-spacing:.01em}
-  #ribbon .key.up{top:31px;color:var(--route);pointer-events:none}
-  #ribbon .key.down{top:77px;color:var(--survive);background:none;border:0;padding:0 0 1px;cursor:pointer;border-bottom:1.5px dotted var(--survive-soft)}
+  #ribbon .key.up{top:20px;color:var(--route);pointer-events:none}
+  #ribbon .key.down{top:69px;color:var(--survive);background:none;border:0;padding:0 0 1px;cursor:pointer;border-bottom:1.5px dotted var(--survive-soft)}
   #ribbon .key.down[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
   #ribbon .key.down:hover{opacity:1}
   #ribbon .key.down:focus-visible{outline:2px solid var(--survive);outline-offset:3px}
-  #ribbon .rail{position:absolute;left:0;right:0;top:62px;height:1.5px;background:rgba(60,38,15,.45)}
-  .mark{position:absolute;top:55px;width:1px;height:15px;background:rgba(60,38,15,.45);pointer-events:none}
-  .mark span{position:absolute;top:15px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--sepia);white-space:nowrap;padding-top:1px}
+  #ribbon .rail{position:absolute;left:0;right:0;top:48px;height:1.5px;background:rgba(60,38,15,.45)}
+  .mark{position:absolute;top:43px;width:1px;height:11px;background:rgba(60,38,15,.45);pointer-events:none}
+  .mark span{position:absolute;top:11px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--sepia);white-space:nowrap;padding-top:1px}
   .mark.major{background:rgba(60,38,15,.7)}
   .mark.major span{color:var(--ink)}
   .mark.brk::before{content:"";position:absolute;left:-3px;top:-4px;width:1px;height:12px;background:var(--ink);transform:skewX(-25deg)}
   .mark.brk::after{content:"";position:absolute;left:3px;top:-4px;width:1px;height:12px;background:var(--ink);transform:skewX(-25deg)}
   .bar{position:absolute;height:13px;min-width:8px;border:1.5px solid;border-radius:3px;background:var(--paper);padding:0;cursor:pointer;box-sizing:border-box}
-  .bar.flourish{top:33px;border-color:var(--route)}
-  .bar.survive{top:79px;border-color:var(--survive)}
+  .bar.flourish{top:23px;border-color:var(--route)}
+  .bar.survive{top:72px;border-color:var(--survive)}
   .bar.flourish.past{background:var(--route)}
   .bar.survive.past{background:var(--survive)}
   .bar.now{z-index:2;box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px currentColor}
@@ -139,11 +140,11 @@
   .bar:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   .bar span{position:absolute;font-size:14.5px;font-family:var(--type);color:var(--ink);white-space:nowrap;pointer-events:none;
     background:rgba(230,214,174,.85);padding:1px 6px;border-radius:2px;display:none;left:50%;transform:translateX(-50%)}
-  .bar.flourish span{bottom:17px}
-  .bar.survive span{top:17px}
+  /* both kinds label into the lane above the flourish bars, so the bottom offset is measured from each bar's own row */
+  .bar.flourish span{bottom:13.5px}
+  .bar.survive span{bottom:62.5px}
   .bar.now span,.bar:hover span{display:block}
-  .bar span.l{left:0;transform:none}
-  .bar span.r{left:auto;right:0;transform:none}
+  #area:has(.bar:hover) .bar.now:not(:hover) span{display:none}
 
   #intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(210,190,140,.55);backdrop-filter:blur(2px);transition:opacity .6s ease}
   #intro.gone{opacity:0;pointer-events:none}
@@ -158,22 +159,26 @@
   .card button:hover{background:rgba(60,38,15,.06)}
 
   @media (max-width:900px){
-    body{overflow:auto}
-    #app{height:auto;min-height:100%}
-    main{grid-template-columns:1fr}
-    #globe-wrap{position:sticky;top:0;z-index:3;height:38vh;min-height:240px;
+    #app{height:100vh;height:100dvh}
+    main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+    #globe-wrap{z-index:3;height:38vh;min-height:200px;
       background:linear-gradient(180deg,#e6d6ae 0%,#e2d1a6 100%);box-shadow:0 12px 26px -16px rgba(50,30,10,.7)}
     #globe{cursor:grab}
-    #dossier{margin:10px 14px 12px;transform:none}
-    .sheet{padding:20px 20px 18px;overflow:visible}
-    header{padding:12px 16px 0}
-    footer{padding:6px 14px 14px}
-    #ribbon .area{left:8px;right:8px}
-    .scale{display:none}
+    #dossier{margin:12px 14px 6px;transform:none}
+    .sheet{padding:18px 20px 18px}
+    header{padding:8px 16px 4px}
+    header h1{font-size:20px}
+    footer{padding:2px 14px 6px;position:relative;z-index:4}
     #ribbon .key{font-size:14.5px}
+    #ribbon .key.up{top:22px}
+    #ribbon .key.down{top:71px}
+    #scale-toggle{font-size:12.5px;padding:0 5px 0 4px;gap:3px}
+    .stamps{margin-top:6px;gap:7px}
+    .stamp{font-size:15px;padding:5px 9px 4px}
     #gcontrols{left:10px;bottom:10px}
-    #ribbon .area{left:70px;right:8px}
-    .bar span{font-size:13px}
+    #ribbon .area{left:62px;right:8px}
+    .mark span{font-size:12px}
+    .bar span{font-size:13px;white-space:normal;width:max-content;line-height:1.3}
     #year{font-size:37.5px;left:14px}
     #compass{width:56px;height:56px;right:10px;bottom:8px}
     .card{padding:22px 20px;max-height:92vh;overflow:auto}
@@ -231,7 +236,7 @@
       <div class="key up">flourish</div>
       <button class="key down" id="survive-toggle" aria-pressed="false" title="Show or hide the survive stops">survive</button>
       <div class="area" id="area"><div class="rail"></div></div>
-      <div class="scale" role="group" aria-label="Time scale"><button id="sc-log" aria-pressed="true">era scale</button><button id="sc-lin" aria-pressed="false">linear</button></div>
+      <button id="scale-toggle" type="button"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4h9M8 1.5 10.5 4 8 6.5M10.5 8h-9M4 5.5 1.5 8 4 10.5"/></svg><span id="scale-name">era</span></button>
     </div>
   </footer>
 </div>
@@ -760,10 +765,22 @@ function buildRibbon(){
   ribbon.className = mode==='all' ? 'all' : 'flourish';
   document.getElementById('survive-toggle').setAttribute('aria-pressed', mode==='all');
   const W=area.clientWidth||1000;
-  AXIS[scale==='era'?'era':'lin'].forEach(yr=>{
-    const m=document.createElement('div'); m.className='mark'+(yr%1000===0||yr===1?' major':'')+(scale==='era'&&BREAKS.includes(yr)?' brk':'');
+  // labels may use the whole ribbon width, not just the bar area
+  const lo=-area.offsetLeft, hi=ribbon.clientWidth-area.offsetLeft;
+  const marks=AXIS[scale==='era'?'era':'lin'].map(yr=>{
+    const major=yr%1000===0||yr===1, brk=scale==='era'&&BREAKS.includes(yr);
+    const m=document.createElement('div'); m.className='mark'+(major?' major':'')+(brk?' brk':'');
     m.style.left=(xOf(yr)*100)+'%';
     const l=document.createElement('span'); l.textContent = yr===1 ? '1 CE' : fmtYear(yr); m.appendChild(l); area.appendChild(m);
+    return {l,rank:brk?0:major?1:2};
+  });
+  // on a narrow ribbon, drop axis labels that would collide, keeping era breaks and then majors first
+  const kept=[], ar=area.getBoundingClientRect();
+  marks.sort((a,b)=>a.rank-b.rank).forEach(({l})=>{
+    const r0=l.getBoundingClientRect(), dx=Math.max(0,ar.left-r0.left)-Math.max(0,r0.right-ar.right);
+    if(dx) l.style.transform=`translateX(calc(-50% + ${dx}px))`;
+    const r=dx ? l.getBoundingClientRect() : r0;
+    if(kept.some(k=>r.left<k.right+12&&r.right>k.left-12)) l.style.visibility='hidden'; else kept.push(r);
   });
   active.forEach((s,i)=>{
     const x0=xOf(s.y), x1=xOf(s.y1);
@@ -771,28 +788,37 @@ function buildRibbon(){
     b.style.left=(x0*100)+'%'; b.style.width=(Math.max((x1-x0)*100, 7/W*100))+'%';
     b.title=`${s.place}, ${s.dates}`; b.setAttribute('aria-label',b.title);
     const l=document.createElement('span'); l.textContent=`${s.place}, ${s.dates}`;
-    if(x0<.12) l.className='l'; else if(x1>.88) l.className='r';
     b.appendChild(l);
     b.addEventListener('click',()=>{ stopAuto(); goTo(i); });
     area.appendChild(b); ticks.push(b);
+    // centre the label on its bar, shifted as needed to stay inside the ribbon
+    l.style.maxWidth=(hi-lo)+'px'; l.style.display='block';
+    const lw=l.offsetWidth, origin=b.offsetLeft+b.clientLeft;
+    l.style.left=(clamp(b.offsetLeft+b.offsetWidth/2-lw/2, lo, hi-lw)-origin)+'px'; l.style.transform='none';
+    l.style.display='';
   });
   ticks.forEach((t,k)=>{ t.classList.toggle('past',k<idx); t.classList.toggle('now',k===idx); });
 }
 function setScale(sc){
   if(sc===scale) return; scale=sc;
-  document.getElementById('sc-log').setAttribute('aria-pressed', sc==='era');
-  document.getElementById('sc-lin').setAttribute('aria-pressed', sc==='lin');
+  labelScale();
   buildRibbon();
 }
-document.getElementById('sc-log').addEventListener('click',()=>setScale('era'));
-document.getElementById('sc-lin').addEventListener('click',()=>setScale('lin'));
+function labelScale(){
+  const t=document.getElementById('scale-toggle'), other=scale==='era'?'linear':'era';
+  document.getElementById('scale-name').textContent = scale==='era' ? 'era' : 'linear';
+  t.title=`Time scale: ${scale==='era'?'era (each era gets a fixed share of the width)':'linear'}. Click for ${other}.`;
+  t.setAttribute('aria-label',t.title);
+}
+labelScale();
+document.getElementById('scale-toggle').addEventListener('click',()=>setScale(scale==='era'?'lin':'era'));
 
 const yearnum=document.getElementById('yearnum'), yearsub=document.getElementById('yearsub');
 function renderSheet(s,i){
   const kindTxt = s.k===F ? 'a time to flourish' : 'a time to survive';
   sheet.innerHTML=`
+    <div class="stopno ${s.k}">Stop ${i+1} of ${active.length}, ${kindTxt}</div>
     <div class="head"><div>
-      <div class="stopno ${s.k}">Stop ${i+1} of ${active.length}, ${kindTxt}</div>
       <div class="place">${s.place}</div>
       <div class="region">${s.region}</div>
       <div class="dates">${s.dates}</div>
@@ -912,6 +938,7 @@ document.getElementById('zreset').addEventListener('click',()=>setZoom(1));
 window.addEventListener('resize',()=>{ resize(); buildRibbon(); }); resize();
 
 buildActive(); buildRoute(); buildRibbon();
+document.fonts.ready.then(buildRibbon); // label widths change once the web fonts arrive
 globe.quaternion.copy(faceQuat(31,45));
 
 const compass=document.getElementById('compass'), northAxis=new THREE.Vector3();
