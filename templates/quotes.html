@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock %}
+
+{% block content %}
+<article class="page quotes">
+    <h1>{{ page.title }}</h1>
+    {% if page.content %}
+    <div class="page-content">
+        {{ page.content | safe }}
+    </div>
+    {% endif %}
+    {% for q in page.extra.quotes or [] %}
+    <figure class="quote">
+        <blockquote class="quote-text">{{ q.text | markdown | safe }}</blockquote>
+        <figcaption>
+            <span class="quote-author">{{ q.author }}</span>
+            {%- if q.source %}, <cite>{% if q.url %}<a href="{{ q.url }}">{{ q.source }}</a>{% else %}{{ q.source }}{% endif %}</cite>{% endif %}
+        </figcaption>
+    </figure>
+    {% endfor %}
+</article>
+{% endblock %}
