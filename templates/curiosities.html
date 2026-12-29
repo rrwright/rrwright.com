@@ -3,17 +3,26 @@
 {% block title %}Curiosities — {{ config.title }}{% endblock %}
 
 {% block content %}
-{#- Every .html file in content/curiosities/ is listed automatically: the title comes from its <title>,
-    the description from its <meta name="description" content="..."> and the image from <name>.preview.jpg
-    (made by scripts/curiosity_previews.py), each shown if present. -#}
+{#- Every .html file in content/curiosities/ is listed automatically: the title comes from its <title>
+    and the description from its <meta name="description" content="...">. Other files (PDFs, say) are listed
+    when the section's front matter names them in [[extra.files]] with a file, a title and optionally a
+    description. Either kind shows the image <name>.preview.jpg (made by scripts/curiosity_previews.py)
+    if it is present. -#}
 {% set desc_tag = '<meta name="description" content="' %}
 {% set docs = [{"path": a, "html": load_data(path=a, format="plain")} for a in section.assets if a is ending_with(pat=".html")] %}
-{% set curiosities = [{
+{% set pages = [{
     "path": d.path,
     "preview": d.path | replace(from=".html", to=".preview.jpg"),
     "title": (d.html | split(pat="<title>"))[1] | split(pat="</title>") | first | trim,
     "description": ((d.html | split(pat=desc_tag))[1] | split(pat='"') | first) if (d.html | split(pat=desc_tag) | length) > 1 else ""
-} for d in docs] | sort(attribute="title") %}
+} for d in docs] %}
+{% set files = [{
+    "path": section.path ~ f.file,
+    "preview": section.path ~ ((f.file | split(pat="."))[:-1] | join(sep=".")) ~ ".preview.jpg",
+    "title": f.title,
+    "description": f.description | default(value="")
+} for f in section.extra.files | default(value=[])] %}
+{% set curiosities = [...pages, ...files] | sort(attribute="title") %}
 <section class="post-list">
     <h1>Curiosities</h1>
     {% if section.content %}
